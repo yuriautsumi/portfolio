@@ -64,7 +64,7 @@ export const AppHeaderMobile = () => {
             className="max-h-4"
             height={16}
             loading="eager"
-            src="../../public/menu.svg"
+            src="/_static/menu.svg"
             width={19}
           />
         </button>

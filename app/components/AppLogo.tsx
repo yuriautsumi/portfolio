@@ -18,7 +18,6 @@ export const AppLogo = (props: AppLogoProps) => {
       className={cssComponent}
       height={height}
       viewBox="0 0 100 59"
-      // renderingIntent="geometricPrecision"
       xmlns="http://www.w3.org/2000/svg"
     >
       <path
@@ -26,7 +25,6 @@ export const AppLogo = (props: AppLogoProps) => {
         fill={fill}
         // fillRule="evenodd"
         textRendering="geometricPrecision"
-        // renderingIntent="geometricPrecision"
       />
     </svg>
   );
