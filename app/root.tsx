@@ -10,6 +10,8 @@ import {
   ScrollRestoration,
 } from "@remix-run/react";
 
+import { AppHeader } from "~/components/AppHeader";
+import { AppHeaderMobile } from "~/components/AppHeaderMobile";
 import { getUser } from "~/session.server";
 import stylesheet from "~/tailwind.css";
 
@@ -30,10 +32,14 @@ export default function App() {
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <link rel="icon" href="/_static/favicon.ico" />
         <Meta />
-        <Links />
+        <Links /> 
       </head>
       <body className="h-full">
-        <Outlet />
+        <AppHeader />
+        <AppHeaderMobile />
+        <main>
+          <Outlet />
+        </main>
         <ScrollRestoration />
         <Scripts />
         <LiveReload />
