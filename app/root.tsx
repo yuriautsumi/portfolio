@@ -12,6 +12,7 @@ import {
 
 import { AppHeader } from "~/components/AppHeader";
 import { AppHeaderMobile } from "~/components/AppHeaderMobile";
+import { AppFooter } from "~/components/AppFooter";
 import { getUser } from "~/session.server";
 import stylesheet from "~/tailwind.css";
 
@@ -40,6 +41,7 @@ export default function App() {
         <main>
           <Outlet />
         </main>
+        <AppFooter />
         <ScrollRestoration />
         <Scripts />
         <LiveReload />
