@@ -26,7 +26,7 @@ export const AppLogo = (props: AppLogoProps) => {
         fill={fill}
         // fillRule="evenodd"
         textRendering="geometricPrecision"
-        renderingIntent="geometricPrecision"
+        // renderingIntent="geometricPrecision"
       />
     </svg>
   );
