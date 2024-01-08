@@ -1,6 +1,7 @@
+/**
+ * HTML modified from: https://www.tailbits.com/components/free?id=616d108999d49f4ae8c35e84
+ */
 import { Link, useLocation } from "@remix-run/react";
-
-
 
 export const AppFooter = () => {
     // Hooks
@@ -9,7 +10,7 @@ export const AppFooter = () => {
     // Setup
     const isResume = pathname.startsWith("/resume");
 
-    // 🔌 Short Circuit
+    // Short Circuit
     if (isResume) return null;
 
     return (
