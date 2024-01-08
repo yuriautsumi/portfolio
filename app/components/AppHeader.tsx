@@ -6,8 +6,6 @@ import { NavLink } from "@remix-run/react";
 import classNames from "classnames";
 import { useState } from "react";
 
-import { AppLogo } from "./AppLogo";
-
 export const AppHeader = () => {
   // Hooks
   const [closed, setClosed] = useState(false);
@@ -55,8 +53,7 @@ export const AppHeader = () => {
             </nav>
 
             {
-                closed && (
-                    <nav className="pt-4 pb-6 bg-white border border-gray-200 rounded-md shadow-md lg:hidden">
+                closed ? <nav className="pt-4 pb-6 bg-white border border-gray-200 rounded-md shadow-md lg:hidden">
                         <div className="flow-root">
                             <ul className="flex flex-col px-6 -my-2 space-y-1">
                                 <li>
@@ -78,8 +75,7 @@ export const AppHeader = () => {
                                 </li>
                             </ul>
                         </div>
-                    </nav>
-                )
+                    </nav> : null
             }
         </div>
     </header>

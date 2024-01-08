@@ -3,9 +3,10 @@
  */
 
 import { useState } from "react";
+
+import { SectionExperienceDetail } from "~/components/SectionExperienceDetail";
 import { experience} from "~/data/experience";
 import { projects} from "~/data/projects";
-import { SectionExperienceDetail } from "~/components/SectionExperienceDetail";
 
 export interface ExperienceTypeProps {
     isWork: boolean;
@@ -49,14 +50,12 @@ export const SectionExperience = ( props: ExperienceTypeProps ) => {
 
             <div className="print:hidden">
                 {
-                    showButton && (
-                        <button
+                    showButton ? <button
                         className="rounded-md px-2 py-1 text-sm text-white transition-all duration-200 bg-blue-600 border border-transparent tems-center hover:bg-blue-700 focus:bg-blue-700" 
                         onClick={onToggleExp}
                         >
                         {shown === minValue ? "Show more" : "Show less"}
-                        </button>
-                    )
+                        </button> : null
                 }
             </div>
         </section>    

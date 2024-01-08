@@ -1,12 +1,11 @@
 import type { MetaFunction } from "@remix-run/node";
 import { Link } from "@remix-run/react";
-
-import { useOptionalUser } from "~/utils";
+// import { useOptionalUser } from "~/utils";
 
 export const meta: MetaFunction = () => [{ title: "Remix Notes" }];
 
 export default function Index() {
-  const user = useOptionalUser();
+  // const user = useOptionalUser();
   return (
     <main className="relative min-h-screen bg-white sm:flex sm:items-center sm:justify-center">
       <div className="relative sm:pb-16 sm:pt-8">
@@ -23,7 +22,7 @@ export default function Index() {
                                     <span className="absolute inline-block w-full bottom-0.5 h-2 bg-yellow-300"></span>
                                     <span className="relative"> Have a question? </span>
                                 </span>
-                                <br className="block sm:hidden" />Ask me on <a href="#" title="" className="transition-all duration-200 text-sky-500 hover:text-sky-600 hover:underline">Twitter</a>
+                                <br className="block sm:hidden" />Ask me on <Link to="#" title="" className="transition-all duration-200 text-sky-500 hover:text-sky-600 hover:underline">Twitter</Link>
                             </p>
                         </div>
 

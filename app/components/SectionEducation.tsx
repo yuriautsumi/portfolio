@@ -2,8 +2,8 @@
  * Modified from: https://github.com/mattscholta/portfolio-remix/
  */
 
-import { education } from "~/data/education";
 import { SectionEducationDetail } from "~/components/SectionEducationDetail";
+import { education } from "~/data/education";
 
 export const SectionEducation = () => {
     return (

@@ -10,8 +10,8 @@ import {
   ScrollRestoration,
 } from "@remix-run/react";
 
-import { AppHeader } from "~/components/AppHeader";
 import { AppFooter } from "~/components/AppFooter";
+import { AppHeader } from "~/components/AppHeader";
 import { getUser } from "~/session.server";
 import stylesheet from "~/tailwind.css";
 

@@ -1,5 +1,5 @@
-import { SectionExperience } from "~/components/SectionExperience";
 import { SectionEducation } from "~/components/SectionEducation";
+import { SectionExperience } from "~/components/SectionExperience";
 import { SectionSkills } from "~/components/SectionSkills";
 
 export default function ResumePage() {
