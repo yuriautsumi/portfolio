@@ -55,7 +55,6 @@
     "classnames": "^2.5.1",
     "cross-env": "^7.0.3",
     "cypress": "^13.3.2",
-    "date-diff": "^10.2.3",
     "esbuild": "^0.19.5",
     "eslint": "^8.52.0",
     "eslint-config-prettier": "^9.0.0",
