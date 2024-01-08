@@ -11,8 +11,6 @@ import {
 } from "@remix-run/react";
 
 import { AppHeader } from "~/components/AppHeader";
-import { AppHeader2 } from "~/components/AppHeader2";
-import { AppHeaderMobile } from "~/components/AppHeaderMobile";
 import { AppFooter } from "~/components/AppFooter";
 import { getUser } from "~/session.server";
 import stylesheet from "~/tailwind.css";
@@ -37,7 +35,7 @@ export default function App() {
         <Links /> 
       </head>
       <body className="h-full">
-        <AppHeader2 />
+        <AppHeader />
         <main>
           <Outlet />
         </main>

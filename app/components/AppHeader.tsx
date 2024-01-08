@@ -8,7 +8,7 @@ import { useState } from "react";
 
 import { AppLogo } from "./AppLogo";
 
-export const AppHeader2 = () => {
+export const AppHeader = () => {
   // Hooks
   const [closed, setClosed] = useState(false);
 
@@ -31,7 +31,7 @@ export const AppHeader2 = () => {
                     </NavLink>
                 </div>
 
-                <button type="button" onClick={onToggle} className="md:hidden inline-flex p-2 text-black transition-all duration-200 rounded-md lg:hidden focus:bg-gray-100 hover:bg-gray-100">
+                <button type="button" onClick={onToggle} className="lg:hidden inline-flex p-2 text-black transition-all duration-200 rounded-md lg:hidden focus:bg-gray-100 hover:bg-gray-100">
                     <svg className="block w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path d="M4 8h16M4 16h16" />
                     </svg>
