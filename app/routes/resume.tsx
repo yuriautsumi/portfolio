@@ -1,3 +1,7 @@
+import { SectionExperience } from "~/components/SectionExperience";
+import { SectionEducation } from "~/components/SectionEducation";
+import { SectionSkills } from "~/components/SectionSkills";
+
 export default function ResumePage() {
   return (
     <div className="m-auto max-w-5xl py-10 md:py-20 md:px-40">
@@ -13,9 +17,10 @@ export default function ResumePage() {
                     </p>
                 </div>
                 </section>
-                {/* <SectionEducation /> */}
-                {/* <SectionExperience /> */}
-                {/* <SectionProjects /> */}
+                <SectionEducation />
+                <SectionExperience isWork={ true} />
+                <SectionExperience isWork={ false} />
+                <SectionSkills />
             </div>
         </div>
     </div>
