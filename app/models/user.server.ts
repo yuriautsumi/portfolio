@@ -27,7 +27,7 @@ export async function getUserById(id: User["id"]): Promise<User | null> {
   // });
 
   // const [record] = result.Items;
-  if (record) return { id: record.pk, email: record.email };
+  if (record) return { id: record.pk, email: record.id };
   return null;
 }
 

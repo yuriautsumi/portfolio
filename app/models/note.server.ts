@@ -64,7 +64,7 @@ export async function getNoteListItems({
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   if (result) {
-    return result.map((n: object) => ({
+    return result.map((n) => ({
       title: n.title,
       id: skToId(n.sk),
     }));
