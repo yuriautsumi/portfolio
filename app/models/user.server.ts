@@ -1,4 +1,5 @@
-import arc from "@architect/functions";
+import { PrismaClient } from '@prisma/client';
+// import bcrypt, { hash } from "bcryptjs";
 import bcrypt from "bcryptjs";
 import invariant from "tiny-invariant";
 
@@ -11,13 +12,21 @@ export interface Password {
 }
 
 export async function getUserById(id: User["id"]): Promise<User | null> {
-  const db = await arc.tables();
-  const result = await db.user.query({
-    KeyConditionExpression: "pk = :pk",
-    ExpressionAttributeValues: { ":pk": id },
+  const prisma = new PrismaClient();
+  const result = await prisma.user.findUnique({
+    where: {
+      pk: id,
+    },
   });
+  const record = result;
 
-  const [record] = result.Items;
+  // const db = await arc.tables();
+  // const result = await db.user.query({
+  //   KeyConditionExpression: "pk = :pk",
+  //   ExpressionAttributeValues: { ":pk": id },
+  // });
+
+  // const [record] = result.Items;
   if (record) return { id: record.pk, email: record.email };
   return null;
 }
@@ -27,13 +36,21 @@ export async function getUserByEmail(email: User["email"]) {
 }
 
 async function getUserPasswordByEmail(email: User["email"]) {
-  const db = await arc.tables();
-  const result = await db.password.query({
-    KeyConditionExpression: "pk = :pk",
-    ExpressionAttributeValues: { ":pk": `email#${email}` },
+  const prisma = new PrismaClient();
+  const result = await prisma.password.findUnique({
+    where: {
+      pk: `email#${email}`,
+    },
   });
+  const record = result;
 
-  const [record] = result.Items;
+  // const db = await arc.tables();
+  // const result = await db.password.query({
+  //   KeyConditionExpression: "pk = :pk",
+  //   ExpressionAttributeValues: { ":pk": `email#${email}` },
+  // });
+
+  // const [record] = result.Items;
 
   if (record) return { hash: record.password };
   return null;
@@ -44,16 +61,29 @@ export async function createUser(
   password: Password["password"],
 ) {
   const hashedPassword = await bcrypt.hash(password, 10);
-  const db = await arc.tables();
-  await db.password.put({
-    pk: `email#${email}`,
-    password: hashedPassword,
+  const prisma = new PrismaClient();
+  await prisma.password.create({
+    data: {
+      pk: `email#${email}`,
+      password: hashedPassword,
+    },
   });
+  await prisma.user.create({
+    data: {
+      pk: `email#${email}`,
+    },
+  });
+  
+  // const db = await arc.tables();
+  // await db.password.put({
+  //   pk: `email#${email}`,
+  //   password: hashedPassword,
+  // });
 
-  await db.user.put({
-    pk: `email#${email}`,
-    email,
-  });
+  // await db.user.put({
+  //   pk: `email#${email}`,
+  //   email,
+  // });
 
   const user = await getUserByEmail(email);
   invariant(user, `User not found after being created. This should not happen`);
@@ -62,9 +92,21 @@ export async function createUser(
 }
 
 export async function deleteUser(email: User["email"]) {
-  const db = await arc.tables();
-  await db.password.delete({ pk: `email#${email}` });
-  await db.user.delete({ pk: `email#${email}` });
+  const prisma = new PrismaClient();
+  await prisma.password.delete({
+    where: {
+      pk: `email#${email}`,
+    },
+  });
+  await prisma.user.delete({
+    where: {
+      pk: `email#${email}`,
+    },
+  });
+
+  // const db = await arc.tables();
+  // await db.password.delete({ pk: `email#${email}` });
+  // await db.user.delete({ pk: `email#${email}` });
 }
 
 export async function verifyLogin(

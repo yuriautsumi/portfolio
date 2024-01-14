@@ -6,6 +6,7 @@ node_modules
 /server/metafile.*
 /server/version.txt
 preferences.arc
+notes.db
 sam.json
 sam.yaml
 .env

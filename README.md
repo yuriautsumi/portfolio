@@ -8,6 +8,15 @@ Learn more about [Remix Stacks](https://remix.run/stacks).
 npx create-remix@latest --template remix-run/grunge-stack
 ```
 
+## Addendum
+
+* Migrated to Prisma. Must run `npx prisma migrate dev --name init` to set up db. deploy yaml file has been modified to reflect this. [step of setup](https://www.prisma.io/docs/getting-started/setup-prisma/start-from-scratch/relational-databases/using-prisma-migrate-typescript-postgresql)
+
+Note: Whenever you update your Prisma schema, you will have to update your database schema using either prisma migrate dev or prisma db push. This will keep your database schema in sync with your Prisma schema. The commands will also regenerate Prisma Client.
+
+* `npx` is node package execute. Lets you execute node packages. E.g. `npx cypress open` (sites may say `cypress open`)
+* Check for files to lint with `npm run lint`, fix files wiht `node_modules/.bin/eslint . --fix`
+
 ## What's in the stack
 
 - [AWS deployment](https://aws.com) with [Architect](https://arc.codes/)

@@ -1,0 +1,42 @@
+// Ref: https://www.prisma.io/docs/orm/prisma-schema/overview#prisma-schema-file-location
+// Sqlite: https://www.prisma.io/docs/orm/reference/connection-urls#sqlite
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./notes.db" // env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model user {
+  // id        Int         @id @default(autoincrement())
+  pk        String      @unique
+  // createdAt DateTime @default(now())
+  // email     String   @unique
+  // name      String?
+  // role      Role     @default(USER)
+  // posts     Post[]
+}
+
+model password {
+  // id        Int         @id @default(autoincrement())
+  pk        String      @unique
+  password  String
+  // createdAt DateTime @default(now())
+  // updatedAt DateTime @updatedAt
+  // published Boolean  @default(false)
+  // title     String   @db.VarChar(255)
+  // author    User?    @relation(fields: [authorId], references: [id])
+  // authorId  Int?
+}
+
+model note {
+  pk        String
+  sk        String      @unique
+  title     String
+  body      String
+  // USER
+  // ADMIN
+}

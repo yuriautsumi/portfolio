@@ -60,6 +60,26 @@ jobs:
       - name: 🔎 Type check
         run: npm run typecheck --if-present
 
+  prisma:
+    name: Prisma
+    runs-on: ubuntu-latest
+    steps:
+      - name: ⬇️ Checkout repo
+        uses: actions/checkout@v4
+
+      - name: ⎔ Setup node
+        uses: actions/setup-node@v4
+        with:
+          cache: npm
+          cache-dependency-path: ./package.json
+          node-version: 18
+
+      - name: 📥 Install deps
+        run: npm install
+
+      - name: Run prisma (Generate correct data source client code)
+        run: npx prisma migrate dev --name init
+
   vitest:
     name: ⚡ Vitest
     runs-on: ubuntu-latest
@@ -112,7 +132,7 @@ jobs:
 #          PORT: "8811"
 
   deploy:
-    needs: [lint, typecheck, vitest, cypress]
+    needs: [lint, typecheck, prisma, vitest, cypress]
     runs-on: ubuntu-latest
 
     steps:
