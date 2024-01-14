@@ -80,6 +80,9 @@ jobs:
       - name: Run prisma (Generate correct data source client code)
         run: npx prisma migrate dev --name init
 
+      - name: Initialize prisma client
+        run: npx prisma generate
+
   vitest:
     name: ⚡ Vitest
     runs-on: ubuntu-latest
