@@ -48,8 +48,10 @@ function isUser(user: unknown): user is User {
   return (
     user != null &&
     typeof user === "object" &&
-    "email" in user &&
-    typeof user.email === "string"
+    "id" in user &&
+    typeof user.id === "string"
+    // "email" in user &&
+    // typeof user.email === "string"
   );
 }
 
