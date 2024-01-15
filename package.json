@@ -20,7 +20,8 @@
   "eslintIgnore": [
     "/node_modules",
     "/server/index.js",
-    "/public/build"
+    "/public/build",
+    "/app/utils/prisma.server.tsx"
   ],
   "prisma": {
     "schema": "prisma/schema.prisma"
