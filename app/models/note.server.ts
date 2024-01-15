@@ -1,7 +1,8 @@
 import { createId } from "@paralleldrive/cuid2";
-import { PrismaClient } from '@prisma/client';
+// import { PrismaClient } from '@prisma/client';
 
 import type { User } from "./user.server";
+import { prisma } from '../utils/prisma.server';
 
 export interface Note {
   id: ReturnType<typeof createId>;
@@ -22,7 +23,7 @@ export async function getNote({
   id,
   userId,
 }: Pick<Note, "id" | "userId">): Promise<Note | null> {
-  const prisma = new PrismaClient();
+  // const prisma = new PrismaClient();
   const result = await prisma.note.findUnique({
     where: {
       pk: userId,
@@ -48,7 +49,7 @@ export async function getNote({
 export async function getNoteListItems({
   userId,
 }: Pick<Note, "userId">): Promise<Pick<Note, "id" | "title">[]> {
-  const prisma = new PrismaClient();
+  // const prisma = new PrismaClient();
   const result = await prisma.note.findMany({
     where: {
       pk: userId,
@@ -81,7 +82,7 @@ export async function createNote({
   title,
   userId,
 }: Pick<Note, "body" | "title" | "userId">): Promise<Note> {
-  const prisma = new PrismaClient();
+  // const prisma = new PrismaClient();
   const result = await prisma.note.create({
     data: {
       pk: userId,
@@ -108,7 +109,7 @@ export async function createNote({
 }
 
 export async function deleteNote({ id, userId }: Pick<Note, "id" | "userId">) {
-  const prisma = new PrismaClient();
+  // const prisma = new PrismaClient();
   await prisma.note.delete({
     where: {
       pk: userId,

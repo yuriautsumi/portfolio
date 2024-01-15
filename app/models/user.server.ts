@@ -1,7 +1,8 @@
-import { PrismaClient } from '@prisma/client';
+// import { PrismaClient } from '@prisma/client';
 // import bcrypt, { hash } from "bcryptjs";
 import bcrypt from "bcryptjs";
 import invariant from "tiny-invariant";
+import { prisma } from '../utils/prisma.server';
 
 export interface User {
   id: `email#${string}`;
@@ -12,7 +13,7 @@ export interface Password {
 }
 
 export async function getUserById(id: User["id"]): Promise<User | null> {
-  const prisma = new PrismaClient();
+  // const prisma = new PrismaClient();
   const result = await prisma.user.findUnique({
     where: {
       pk: id,
@@ -36,7 +37,7 @@ export async function getUserByEmail(email: User["email"]) {
 }
 
 async function getUserPasswordByEmail(email: User["email"]) {
-  const prisma = new PrismaClient();
+  // const prisma = new PrismaClient();
   const result = await prisma.password.findUnique({
     where: {
       pk: `email#${email}`,
@@ -61,7 +62,7 @@ export async function createUser(
   password: Password["password"],
 ) {
   const hashedPassword = await bcrypt.hash(password, 10);
-  const prisma = new PrismaClient();
+  // const prisma = new PrismaClient();
   await prisma.password.create({
     data: {
       pk: `email#${email}`,
@@ -92,7 +93,7 @@ export async function createUser(
 }
 
 export async function deleteUser(email: User["email"]) {
-  const prisma = new PrismaClient();
+  // const prisma = new PrismaClient();
   await prisma.password.delete({
     where: {
       pk: `email#${email}`,

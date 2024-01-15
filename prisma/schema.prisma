@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:../notes.db"
+}
+
+model user {
+  pk String @unique
+}
+
+model password {
+  pk       String @unique
+  password String
+}
+
+model note {
+  pk    String
+  sk    String @unique
+  title String
+  body  String
+}
