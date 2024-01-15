@@ -8,9 +8,19 @@ import { PrismaClient } from "@prisma/client";
 
 let prisma: PrismaClient;
 
+// declare global {
+//   let prisma: PrismaClient;
+// }
+// export interface global {
+//     prisma: PrismaClient;
+//     [key: string]: PrismaClient;
+// }
+// declare module globalThis {
+//     var prisma: PrismaClient;
+// } 
 declare global {
-  var prisma: PrismaClient;
-}
+    var prisma: PrismaClient;
+} 
 
 // this is needed because in development we don't want to restart
 // the server with every change, but we want to make sure we don't

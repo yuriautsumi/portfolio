@@ -10,6 +10,26 @@ npx create-remix@latest --template remix-run/grunge-stack
 
 ## Addendum
 
+* Summary of commands 
+```
+npx prisma generate
+npm run lint --fix
+node_modules/.bin/eslint . --fix
+npm run typecheck --if-present
+```
+
+* Migrating
+```
+npx prisma migrate dev --name init
+npx prisma db pull
+npx prisma generate  
+npx prisma migrate diff \        
+--from-empty \
+--to-schema-datamodel prisma/schema.prisma \
+--script > prisma/migrations/0_init/migration.sql
+npx prisma migrate resolve --applied 0_init
+```
+
 * Migrated to Prisma. Must run `npx prisma migrate dev --name init` to set up db. deploy yaml file has been modified to reflect this. [step of setup](https://www.prisma.io/docs/getting-started/setup-prisma/start-from-scratch/relational-databases/using-prisma-migrate-typescript-postgresql)
 
 Note: Whenever you update your Prisma schema, you will have to update your database schema using either prisma migrate dev or prisma db push. This will keep your database schema in sync with your Prisma schema. The commands will also regenerate Prisma Client.

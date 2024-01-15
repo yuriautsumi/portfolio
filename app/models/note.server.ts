@@ -1,19 +1,20 @@
 import { createId } from "@paralleldrive/cuid2";
 // import { PrismaClient } from '@prisma/client';
 
-import type { User } from "./user.server";
 import { prisma } from '../utils/prisma.server';
 
+// import type { User } from "./user.server";
+
 export interface Note {
-  id: ReturnType<typeof createId>;
-  userId: User["id"];
+  id: string; // ReturnType<typeof createId>;
+  userId: string; // User["id"];
   title: string;
   body: string;
 }
 
 interface NoteItem {
-  pk: User["id"];
-  sk: `note#${Note["id"]}`;
+  pk: string; // User["id"];
+  sk: string; // `note#${Note["id"]}`;
 }
 
 const skToId = (sk: NoteItem["sk"]): Note["id"] => sk.replace(/^note#/, "");

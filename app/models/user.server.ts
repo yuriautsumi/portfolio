@@ -2,10 +2,11 @@
 // import bcrypt, { hash } from "bcryptjs";
 import bcrypt from "bcryptjs";
 import invariant from "tiny-invariant";
+
 import { prisma } from '../utils/prisma.server';
 
 export interface User {
-  id: `email#${string}`;
+  id: string; // `email#${string}`;
   email: string;
 }
 export interface Password {
@@ -28,7 +29,7 @@ export async function getUserById(id: User["id"]): Promise<User | null> {
   // });
 
   // const [record] = result.Items;
-  if (record) return { id: record.pk, email: record.id };
+  if (record) return { id: record.pk, email: record.email };
   return null;
 }
 
@@ -72,6 +73,7 @@ export async function createUser(
   await prisma.user.create({
     data: {
       pk: `email#${email}`,
+      email: email
     },
   });
   
